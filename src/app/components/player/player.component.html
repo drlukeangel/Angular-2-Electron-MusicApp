@@ -1,0 +1,67 @@
+<div class="player-container">
+  <div class="track-info">
+    <div class="track-title">{{ currentTrack?.title || 'No track selected' }}</div>
+    <div class="track-artist">{{ currentTrack?.artist || '' }}</div>
+  </div>
+
+  <div class="player-controls">
+    <div class="control-buttons">
+      <button class="btn-control btn-prev" title="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="19 20 9 12 19 4 19 20"></polygon>
+          <line x1="5" y1="19" x2="5" y2="5"></line>
+        </svg>
+      </button>
+
+      <button class="btn-control btn-play-pause" (click)="togglePlayPause()" title="{{ isPlaying ? 'Pause' : 'Play' }}">
+        <svg *ngIf="!isPlaying" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg *ngIf="isPlaying" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+
+      <button class="btn-control btn-next" title="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 4 15 12 5 20 5 4"></polygon>
+          <line x1="19" y1="5" x2="19" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="progress-container">
+      <span class="time-current">{{ formatTime(currentTime) }}</span>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getProgress()"></div>
+        <input
+          type="range"
+          min="0"
+          [max]="duration"
+          [value]="currentTime"
+          (input)="onSeek($event)"
+          class="progress-slider"
+        />
+      </div>
+      <span class="time-duration">{{ formatTime(duration) }}</span>
+    </div>
+  </div>
+
+  <div class="volume-control">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+    <input
+      type="range"
+      min="0"
+      max="1"
+      step="0.01"
+      [value]="volume"
+      (input)="onVolumeChange($event)"
+      class="volume-slider"
+    />
+  </div>
+</div>

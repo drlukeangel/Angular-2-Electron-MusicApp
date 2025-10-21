@@ -1,0 +1,47 @@
+<div class="playlist-container">
+  <div class="playlist-header">
+    <h2>Current Playlist</h2>
+    <button class="btn-clear" (click)="clearPlaylist()" *ngIf="tracks.length > 0">
+      Clear All
+    </button>
+  </div>
+
+  <div class="playlist-content" *ngIf="tracks.length > 0">
+    <div
+      class="track-item"
+      *ngFor="let track of tracks; let i = index"
+      [class.active]="isCurrentTrack(track)"
+      (dblclick)="playTrack(track)"
+    >
+      <div class="track-number">{{ i + 1 }}</div>
+      <div class="track-details">
+        <div class="track-title">{{ track.title }}</div>
+        <div class="track-artist">{{ track.artist }}</div>
+      </div>
+      <div class="track-duration">{{ formatDuration(track.duration) }}</div>
+      <div class="track-actions">
+        <button class="btn-play" (click)="playTrack(track)" title="Play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
+        <button class="btn-remove" (click)="removeTrack(track)" title="Remove">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="playlist-empty" *ngIf="tracks.length === 0">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <p>No tracks in playlist</p>
+    <p class="hint">Add tracks from your library</p>
+  </div>
+</div>

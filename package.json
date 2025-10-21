@@ -1,0 +1,92 @@
+{
+  "name": "angular-2-electron-music-app",
+  "version": "0.1.0",
+  "description": "Cool App Built In Angular 2 using Electron to Generate a desktop experience",
+  "main": "dist/electron/main.js",
+  "author": "drlukeangel",
+  "license": "MIT",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:prod": "ng build --configuration production",
+    "test": "ng test",
+    "lint": "ng lint",
+    "e2e": "ng e2e",
+    "electron": "electron .",
+    "electron:build": "ng build --configuration production && electron-builder",
+    "electron:build:windows": "ng build --configuration production && electron-builder --windows",
+    "electron:build:mac": "ng build --configuration production && electron-builder --mac",
+    "electron:build:linux": "ng build --configuration production && electron-builder --linux",
+    "dev": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && electron .\"",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@angular/animations": "^14.3.0",
+    "@angular/common": "^14.3.0",
+    "@angular/compiler": "^14.3.0",
+    "@angular/core": "^14.3.0",
+    "@angular/forms": "^14.3.0",
+    "@angular/platform-browser": "^14.3.0",
+    "@angular/platform-browser-dynamic": "^14.3.0",
+    "@angular/router": "^14.3.0",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.6.2",
+    "zone.js": "^0.11.8"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^14.2.13",
+    "@angular/cli": "^14.2.13",
+    "@angular/compiler-cli": "^14.3.0",
+    "@types/node": "^18.19.3",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "~4.7.4",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.angular.electron.musicapp",
+    "productName": "Angular Electron Music App",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.music"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Audio"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drlukeangel/Angular-2-Electron-MusicApp.git"
+  },
+  "keywords": [
+    "angular",
+    "electron",
+    "music",
+    "player",
+    "desktop",
+    "audio"
+  ]
+}
